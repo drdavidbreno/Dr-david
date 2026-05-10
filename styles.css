@@ -128,33 +128,470 @@ button {
   overflow: clip;
 }
 
+.electric-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #050b18;
+  pointer-events: none;
+}
+
+.electric-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 25% 25%, transparent 2%, rgba(80, 170, 255, 0.035) 2%, rgba(80, 170, 255, 0.035) 3%, transparent 3%),
+    radial-gradient(circle at 75% 75%, transparent 2%, rgba(0, 218, 255, 0.055) 2%, rgba(0, 218, 255, 0.055) 3%, transparent 3%);
+  background-size: 80px 80px;
+  animation: electricGridMove 30s linear infinite;
+}
+
+.electric-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 18% 50%, rgba(0, 122, 255, 0.16), transparent 46%),
+    radial-gradient(circle at 82% 50%, rgba(0, 218, 255, 0.2), transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(3, 9, 24, 0.9), transparent 100%);
+  animation: electricGradientShift 10s ease-in-out infinite;
+}
+
+.electric-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(transparent 0%, rgba(255, 255, 255, 0.03) 50%, transparent 100%);
+  background-size: 100% 4px;
+  mix-blend-mode: screen;
+  animation: electricScanlines 8s linear infinite;
+}
+
+.electric-shapes-container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.electric-shape {
+  position: absolute;
+  opacity: 0.12;
+}
+
+.electric-shape-circle {
+  top: 10%;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  border: 2px solid rgba(56, 158, 255, 0.82);
+  border-radius: 50%;
+  animation: electricFloatRotate 20s ease-in-out infinite;
+}
+
+.electric-shape-triangle {
+  top: 60%;
+  right: 15%;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 173px solid rgba(0, 218, 255, 0.2);
+  animation: electricFloatRotate 25s ease-in-out infinite reverse;
+}
+
+.electric-shape-square {
+  bottom: 20%;
+  left: 20%;
+  width: 150px;
+  height: 150px;
+  border: 2px solid rgba(0, 218, 255, 0.86);
+  transform: rotate(45deg);
+  animation: electricFloatRotate 22s ease-in-out infinite;
+}
+
+.electric-particle {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  z-index: 3;
+  opacity: 0;
+  background: var(--particle-color, #ff5e00);
+  box-shadow:
+    0 0 10px var(--particle-color, #ff5e00),
+    0 0 20px var(--particle-color, #ff5e00);
+  animation: electricFloatUp var(--duration, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes electricGridMove {
+  to {
+    transform: translate(80px, 80px);
+  }
+}
+
+@keyframes electricGradientShift {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(1.1) rotate(180deg);
+  }
+}
+
+@keyframes electricScanlines {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes electricFloatRotate {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: translateY(-30px) rotate(90deg) scale(1.1);
+  }
+
+  50% {
+    transform: translateY(20px) rotate(180deg) scale(0.9);
+  }
+
+  75% {
+    transform: translateY(-10px) rotate(270deg) scale(1.05);
+  }
+}
+
+@keyframes electricFloatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+
+  10%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
 .hero-title {
   position: sticky;
-  top: 31vh;
+  top: 16vh;
   z-index: 3;
   margin: 0;
   text-align: center;
   pointer-events: none;
 }
 
-.hero-title img {
+.hero-logo-glitch {
+  position: relative;
+  display: grid;
+  place-items: center;
   width: min(84vw, 1140px);
-  max-height: 60vh;
+  max-height: 48vh;
+  margin: 0 auto;
+}
+
+.hero-logo-glitch img {
+  width: min(84vw, 1140px);
+  max-height: 48vh;
   object-fit: contain;
   display: block;
   margin: 0 auto;
+}
+
+.hero-logo-main {
+  position: relative;
+  z-index: 2;
   filter: drop-shadow(0 18px 52px rgba(0, 0, 0, 0.26)) drop-shadow(0 0 34px rgba(255, 31, 87, 0.14));
 }
 
-.hero-title p {
-  margin: clamp(14px, 2vw, 26px) 0 0;
-  color: #ff1f57;
+.hero-logo-shift {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.34;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.hero-logo-shift-orange {
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(53%)
+    sepia(95%)
+    saturate(3480%)
+    hue-rotate(2deg)
+    brightness(105%)
+    contrast(104%)
+    drop-shadow(0 0 18px rgba(255, 94, 0, 0.48));
+  animation: heroLogoGlitchOrange 1.2s steps(2, end) infinite;
+}
+
+.hero-logo-shift-blue {
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(57%)
+    sepia(100%)
+    saturate(2250%)
+    hue-rotate(158deg)
+    brightness(104%)
+    contrast(104%)
+    drop-shadow(0 0 20px rgba(0, 178, 255, 0.46));
+  animation: heroLogoGlitchBlue 1.35s steps(2, end) infinite;
+}
+
+@keyframes heroLogoGlitchOrange {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+
+  18% {
+    clip-path: inset(12% 0 72% 0);
+    transform: translate(-6px, 2px);
+  }
+
+  42% {
+    clip-path: inset(64% 0 18% 0);
+    transform: translate(6px, 0);
+  }
+
+  64% {
+    clip-path: inset(36% 0 44% 0);
+    transform: translate(-4px, -2px);
+  }
+}
+
+@keyframes heroLogoGlitchBlue {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+
+  22% {
+    clip-path: inset(70% 0 12% 0);
+    transform: translate(6px, -2px);
+  }
+
+  48% {
+    clip-path: inset(18% 0 68% 0);
+    transform: translate(-6px, 0);
+  }
+
+  76% {
+    clip-path: inset(46% 0 32% 0);
+    transform: translate(4px, 2px);
+  }
+}
+
+.hero-glitch-tagline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: clamp(8px, 1.2vw, 16px) 0 0;
+  color: #fff;
   font-family: "Sparkling Valentine", cursive;
   font-size: clamp(36px, 5.2vw, 86px);
   font-weight: 400;
   line-height: 1.05;
   text-align: center;
-  text-shadow: 0 8px 28px rgba(255, 31, 87, 0.28);
+  text-shadow:
+    0 0 8px rgba(255, 94, 0, 0.7),
+    0 0 22px rgba(255, 94, 0, 0.42),
+    0 0 30px rgba(0, 178, 255, 0.28);
+  filter: drop-shadow(0 8px 28px rgba(255, 94, 0, 0.18));
+}
+
+.hero-glitch-tagline::before,
+.hero-glitch-tagline::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-glitch-tagline::before {
+  color: #ff5e00;
+  z-index: -1;
+  text-shadow: -2px 0 #ff5e00;
+  animation: heroGlitchOrange 0.62s steps(2, end) infinite;
+}
+
+.hero-glitch-tagline::after {
+  color: #00b2ff;
+  z-index: -1;
+  text-shadow: 2px 0 #00b2ff;
+  animation: heroGlitchBlue 0.68s steps(2, end) infinite;
+}
+
+.hero-text-rotator {
+  position: relative;
+  width: min(96vw, 1180px);
+  height: clamp(48px, 8.6vw, 108px);
+  display: grid;
+  place-items: center;
+  margin: clamp(10px, 1.6vw, 20px) auto 0;
+  overflow: visible;
+  font-family: "Orbitron", "Century Gothic", Arial, sans-serif;
+  text-align: center;
+}
+
+.hero-glitch-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(26px, 6.6vw, 78px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  text-shadow:
+    0 0 8px rgba(255, 94, 0, 0.9),
+    0 0 22px rgba(255, 94, 0, 0.55),
+    0 0 34px rgba(0, 178, 255, 0.35);
+  filter: drop-shadow(0 0 20px rgba(255, 94, 0, 0.22));
+}
+
+.hero-glitch-text.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-glitch-text::before,
+.hero-glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-glitch-text::before {
+  color: #ff5e00;
+  z-index: -1;
+  text-shadow: -3px 0 #ff5e00;
+  animation: heroGlitchOrange 0.48s steps(2, end) infinite;
+}
+
+.hero-glitch-text::after {
+  color: #00b2ff;
+  z-index: -1;
+  text-shadow: 3px 0 #00b2ff;
+  animation: heroGlitchBlue 0.52s steps(2, end) infinite;
+}
+
+.hero-glitch-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(36px);
+  animation: heroCharFlyIn 0.55s ease-out forwards;
+}
+
+.hero-glitch-char.out {
+  animation: heroCharFlyOut 0.32s ease-in forwards;
+}
+
+@keyframes heroCharFlyIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroCharFlyOut {
+  to {
+    opacity: 0;
+    transform: translateY(-28px) rotateX(90deg);
+  }
+}
+
+@keyframes heroGlitchOrange {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+
+  20% {
+    clip-path: inset(33% 0 33% 0);
+    transform: translate(-3px, 1px);
+  }
+
+  40% {
+    clip-path: inset(66% 0 0 0);
+    transform: translate(3px, 0);
+  }
+
+  60% {
+    clip-path: inset(0 0 66% 0);
+    transform: translate(2px, -1px);
+  }
+
+  80% {
+    clip-path: inset(25% 0 50% 0);
+    transform: translate(-2px, 0);
+  }
+}
+
+@keyframes heroGlitchBlue {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+
+  20% {
+    clip-path: inset(50% 0 25% 0);
+    transform: translate(3px, -1px);
+  }
+
+  40% {
+    clip-path: inset(0 0 75% 0);
+    transform: translate(-3px, 0);
+  }
+
+  60% {
+    clip-path: inset(75% 0 0 0);
+    transform: translate(-2px, 1px);
+  }
+
+  80% {
+    clip-path: inset(40% 0 40% 0);
+    transform: translate(2px, 0);
+  }
 }
 
 .motion-gallery {
@@ -826,6 +1263,42 @@ body.is-grid .preview {
   .hero {
     min-height: 260vh;
     padding: 72px 14px 64px;
+  }
+
+  .electric-shape-circle {
+    width: 210px;
+    height: 210px;
+  }
+
+  .electric-shape-triangle {
+    border-left-width: 72px;
+    border-right-width: 72px;
+    border-bottom-width: 125px;
+  }
+
+  .hero-title {
+    top: 12vh;
+  }
+
+  .hero-logo-glitch,
+  .hero-logo-glitch img {
+    width: min(68vw, 760px);
+    max-height: 36vh;
+  }
+
+  .hero-glitch-tagline {
+    font-size: clamp(20px, 5.8vw, 34px);
+  }
+
+  .hero-text-rotator {
+    width: 96vw;
+    height: clamp(42px, 13vw, 68px);
+    margin-top: 8px;
+  }
+
+  .hero-glitch-text {
+    font-size: clamp(14px, 4.4vw, 24px);
+    letter-spacing: 0.015em;
   }
 
   .preview {

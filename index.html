@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dr.David</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&family=Inter:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&family=Inter:wght@400;700&family=Orbitron:wght@700;900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -21,9 +22,30 @@
 
     <main id="top">
       <section class="hero" id="projects" aria-label="Projects">
+        <div class="electric-bg" aria-hidden="true">
+          <div class="electric-grid-bg"></div>
+          <div class="electric-gradient-overlay"></div>
+          <div class="electric-scanlines"></div>
+          <div class="electric-shapes-container">
+            <div class="electric-shape electric-shape-circle"></div>
+            <div class="electric-shape electric-shape-triangle"></div>
+            <div class="electric-shape electric-shape-square"></div>
+          </div>
+          <div id="heroParticles"></div>
+        </div>
+
         <div class="hero-title">
-          <img src="imgs-site/boca.png" alt="" />
-          <p>seu sorriso é a sua marca.</p>
+          <div class="hero-logo-glitch" aria-label="Smile">
+            <img class="hero-logo-main" src="imgs-site/boca.png" alt="" />
+            <img class="hero-logo-shift hero-logo-shift-orange" src="imgs-site/boca.png" alt="" aria-hidden="true" />
+            <img class="hero-logo-shift hero-logo-shift-blue" src="imgs-site/boca.png" alt="" aria-hidden="true" />
+          </div>
+          <p class="hero-glitch-tagline" data-text="seu sorriso é a sua marca.">seu sorriso é a sua marca.</p>
+          <div class="hero-text-rotator" aria-live="polite">
+            <h1 class="hero-glitch-text active" data-text="DR. DAVID BRENO">DR. DAVID BRENO</h1>
+            <h1 class="hero-glitch-text" data-text="CIRURGIÃO DENTISTA">CIRURGIÃO DENTISTA</h1>
+            <h1 class="hero-glitch-text" data-text="PRECISÃO CIRÚRGICA">PRECISÃO CIRÚRGICA</h1>
+          </div>
         </div>
 
         <div class="motion-gallery" id="motionGallery" aria-hidden="true"></div>

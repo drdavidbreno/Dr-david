@@ -262,12 +262,89 @@ function requestScrollUpdate() {
   });
 }
 
+const heroGlitchTexts = Array.from(document.querySelectorAll(".hero-glitch-text"));
+let activeHeroGlitchIndex = 0;
+let isHeroGlitchRotating = false;
+
+function createHeroParticles() {
+  const particlesContainer = document.getElementById("heroParticles");
+
+  if (!particlesContainer || particlesContainer.children.length > 0) {
+    return;
+  }
+
+  for (let i = 0; i < 34; i += 1) {
+    const particle = document.createElement("span");
+    const color = Math.random() > 0.5 ? "#00b2ff" : "#ff5e00";
+
+    particle.className = "electric-particle";
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.setProperty("--particle-color", color);
+    particle.style.setProperty("--delay", `${Math.random() * 15}s`);
+    particle.style.setProperty("--duration", `${Math.random() * 10 + 15}s`);
+
+    particlesContainer.appendChild(particle);
+  }
+}
+
+function prepareHeroGlitchText() {
+  heroGlitchTexts.forEach((glitchText) => {
+    const text = glitchText.textContent.trim();
+    glitchText.dataset.text = text;
+    glitchText.innerHTML = text
+      .split("")
+      .map((char, index) => {
+        const value = char === " " ? "&nbsp;" : char;
+        return `<span class="hero-glitch-char" style="animation-delay: ${index * 0.045}s">${value}</span>`;
+      })
+      .join("");
+  });
+}
+
+function rotateHeroGlitchText() {
+  if (isHeroGlitchRotating || heroGlitchTexts.length < 2) {
+    return;
+  }
+
+  isHeroGlitchRotating = true;
+
+  const currentText = heroGlitchTexts[activeHeroGlitchIndex];
+  const currentChars = currentText.querySelectorAll(".hero-glitch-char");
+  const nextTextIndex = (activeHeroGlitchIndex + 1) % heroGlitchTexts.length;
+  const nextText = heroGlitchTexts[nextTextIndex];
+
+  currentChars.forEach((char, index) => {
+    char.style.animationDelay = `${index * 0.02}s`;
+    char.classList.add("out");
+  });
+
+  window.setTimeout(() => {
+    currentText.classList.remove("active");
+    nextText.classList.add("active");
+
+    nextText.querySelectorAll(".hero-glitch-char").forEach((char, index) => {
+      char.classList.remove("out");
+      char.style.animation = "none";
+      char.style.animationDelay = `${index * 0.045}s`;
+      window.requestAnimationFrame(() => {
+        char.style.animation = "";
+      });
+    });
+
+    activeHeroGlitchIndex = nextTextIndex;
+    isHeroGlitchRotating = false;
+  }, 520);
+}
+
 function renderProjects() {
   renderMotionGallery();
   projects.forEach((project) => grid.appendChild(createGridItem(project)));
   setPreview(projects[0]);
 }
 
+createHeroParticles();
+prepareHeroGlitchText();
+window.setInterval(rotateHeroGlitchText, 4200);
 renderProjects();
 window.addEventListener("scroll", requestScrollUpdate, { passive: true });
 window.addEventListener("resize", renderMotionGallery);
