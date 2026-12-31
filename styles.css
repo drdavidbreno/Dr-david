@@ -300,35 +300,55 @@ h1 span {
   background: var(--white);
   color: #000;
 }
-.strip {
-  --h: min(620px, 72svh);
-  display: flex;
-  gap: 10px;
-  padding: 0 var(--gap);
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding: 0 var(--gap);
-  scrollbar-width: none;
-}
-.strip::-webkit-scrollbar {
-  display: none;
-}
-.strip li {
-  flex: none;
-  width: calc(var(--h) * 0.667);
-  height: var(--h);
-  scroll-snap-align: start;
-}
-.strip .pair {
+.cinema {
+  --n: 1;
   display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 10px;
-  width: calc(var(--h) * 0.74);
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 12px;
+  width: min(100% - 40px, var(--n) * 460px);
+  margin: 0 auto;
+  touch-action: pan-y;
 }
-.strip img {
+.cinema > div {
+  position: relative;
+  aspect-ratio: 0.7;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 8px;
+  overflow: hidden;
+}
+.slide.two {
+  grid-template-rows: 1fr 1fr;
+}
+.slide img {
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
+  user-select: none;
+}
+.slide:not(.two) img {
+  object-position: 50% 15%;
+}
+.slide.in {
+  animation: fade 1.5s calc(var(--k) * 0.22s) ease both;
+}
+.slide.in img {
+  animation: drift 8s calc(var(--k) * 0.22s) cubic-bezier(0.16, 0.6, 0.3, 1) both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.22);
+  }
 }
 
 /* Procedimentos */
@@ -559,11 +579,8 @@ footer img {
   .welcome > div {
     padding: 48px var(--gap) 64px;
   }
-  .strip {
-    --h: min(112vw, 72svh);
-  }
-  .arrows {
-    display: none;
+  .photos .head {
+    display: grid;
   }
   .work .head {
     display: grid;
@@ -594,5 +611,9 @@ footer img {
   }
   .smile::after {
     display: none;
+  }
+  .slide.in,
+  .slide.in img {
+    animation: none;
   }
 }
