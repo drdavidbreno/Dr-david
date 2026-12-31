@@ -19,7 +19,6 @@
   --wine: #4a0819;
   --deep: #24040d;
   --rose: #ffb3c0;
-  --paper: #f4f2f3;
   --white: #fff;
   --soft: #cfd3da;
   --gap: max(20px, 5vw);
@@ -99,6 +98,11 @@ ul {
 h2 {
   font: 400 clamp(34px, 4.6vw, 64px)/1.08 var(--serif);
   text-wrap: balance;
+  padding-bottom: 0.14em;
+  background: linear-gradient(#fff 45%, #c3c8d2 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .script {
@@ -113,13 +117,13 @@ h2 {
   min-height: 56px;
   padding: 0 30px;
   border-radius: 4px;
-  background: var(--white);
+  background: linear-gradient(105deg, #fff 35%, #c9cdd5 50%, #fff 65%) 100% 0 / 300% 100%;
   color: var(--wine);
   white-space: nowrap;
-  transition: background 0.2s;
+  transition: background-position 0.7s ease;
 }
 .btn:hover {
-  background: var(--rose);
+  background-position: 0 0;
 }
 .btn.small {
   min-height: 44px;
@@ -174,7 +178,7 @@ h2 {
 }
 .portrait {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   top: 64px;
   right: 0;
   width: 56%;
@@ -254,6 +258,8 @@ h1 span {
   max-height: 860px;
   object-fit: cover;
   object-position: 50% 20%;
+  -webkit-mask: linear-gradient(90deg, #000 62%, transparent);
+  mask: linear-gradient(90deg, #000 62%, transparent);
 }
 .welcome > div {
   max-width: 760px;
@@ -328,11 +334,11 @@ h1 span {
 /* Procedimentos */
 .work {
   padding: clamp(72px, 9vw, 128px) var(--gap);
-  background: linear-gradient(165deg, #fff, var(--paper) 40%, #e3c3cb);
-  color: #1d0a10;
+  background: linear-gradient(#000, #5d1029 50%, #000);
 }
 .work .head p {
   max-width: 25em;
+  color: var(--soft);
 }
 .posters {
   display: grid;
@@ -352,16 +358,17 @@ h1 span {
 .poster img {
   width: 100%;
   border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 24px 48px rgba(0, 0, 0, 0.45);
+  transition: transform 0.4s ease;
 }
 .poster span {
   display: block;
   margin-top: 10px;
 }
-.poster:hover span {
-  color: #8f1433;
-}
-.work :focus-visible {
-  outline-color: #8f1433;
+@media (hover: hover) {
+  .poster:hover img {
+    transform: translateY(-6px);
+  }
 }
 .zoom {
   width: 100vw;
@@ -418,6 +425,11 @@ h1 span {
   max-width: 38em;
   margin-top: 18px;
   color: var(--soft);
+}
+.about .lead {
+  max-width: 24em;
+  font: 400 clamp(22px, 1.9vw, 28px)/1.38 var(--serif);
+  color: var(--white);
 }
 .areas {
   display: grid;
@@ -477,6 +489,46 @@ footer img {
   width: 200px;
 }
 
+/* Entradas suaves */
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy > * {
+    animation: rise 1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy > .script {
+    animation-delay: 0.45s;
+  }
+  .hero-copy > .hero-foot {
+    animation-delay: 0.65s;
+  }
+  @supports (animation-timeline: view()) {
+    .welcome > div > *,
+    .head,
+    .about > div > *,
+    .call > *,
+    dl > div,
+    footer img {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
 @media (max-width: 900px) {
   .burger {
     display: grid;
@@ -528,7 +580,7 @@ footer img {
   }
   .hero::before {
     inset: 40% 0 0;
-    background: linear-gradient(transparent, rgba(12, 5, 10, 0.93) 58%, var(--deep));
+    background: linear-gradient(transparent, rgba(16, 5, 10, 0.55) 40%, rgba(24, 5, 12, 0.94) 66%, var(--deep));
   }
   .smile {
     width: 100%;
@@ -552,16 +604,35 @@ footer img {
   }
   .welcome > img {
     aspect-ratio: 1;
+    -webkit-mask: linear-gradient(#000 80%, transparent);
+    mask: linear-gradient(#000 80%, transparent);
   }
   .welcome > div {
-    padding: 48px var(--gap) 64px;
+    padding: 20px var(--gap) 64px;
   }
   .work .head {
     display: grid;
     gap: 14px;
   }
   .posters {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 calc(var(--gap) * -1);
+    padding: 8px var(--gap) 44px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .posters::-webkit-scrollbar {
+    display: none;
+  }
+  .posters > div {
+    display: contents;
+  }
+  .poster {
+    flex: 0 0 82%;
+    scroll-snap-align: center;
   }
   .about > img {
     grid-column: 1;
