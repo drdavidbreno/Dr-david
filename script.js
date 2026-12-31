@@ -1,350 +1,138 @@
-const templateProjects = [
-  {
-    title: "Prestige",
-    category: "Editorial",
-    label: "Soft Stories",
-    image:
-      "https://framerusercontent.com/images/7tAlfURMv8DKcN53039NTPEywbc.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Norma",
-    category: "Photography",
-    label: "Silver Matter",
-    image:
-      "https://framerusercontent.com/images/ve4aMfDpxAp9zlDIvovWAnBtxEY.jpg?width=1856&height=2464",
-  },
-  {
-    title: "La Forge",
-    category: "Creative Direction",
-    label: "Amber Glace",
-    image:
-      "https://framerusercontent.com/images/ISqwR11x7FwiowhnfP4ePoNF5Q.jpg?width=1856&height=2464",
-  },
-  {
-    title: "DTX",
-    category: "Campaign",
-    label: "White Bloom",
-    image:
-      "https://framerusercontent.com/images/pYgVjqwrMeHhPExnFVnLfsG7xeA.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Resono",
-    category: "Advertising",
-    label: "Desert Pulse",
-    image:
-      "https://framerusercontent.com/images/8dBJLFLtAUCc3q3KJgcQeaP269s.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Ovid",
-    category: "Design",
-    label: "Bold Flowers",
-    image:
-      "https://framerusercontent.com/images/8dBJLFLtAUCc3q3KJgcQeaP269s.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Tundra",
-    category: "Art Direction",
-    label: "River Touch",
-    image:
-      "https://framerusercontent.com/images/nztX6NdrywQHVYEkxt5tJgSkgI.jpg?width=1856&height=2464",
-  },
-  {
-    title: "The Common",
-    category: "Photography",
-    label: "Surface Drift",
-    image:
-      "https://framerusercontent.com/images/fyVzKfp4DOxCqqFMSo3k0ZGv08E.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Surge",
-    category: "Campaign",
-    label: "Bubble Realm",
-    image:
-      "https://framerusercontent.com/images/aTvYKZsMIh1BrH6QKm0IwTOYeA.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Earth & Ash",
-    category: "Product Design",
-    label: "Stone Forms",
-    image:
-      "https://framerusercontent.com/images/bEGzkYgate77b9aPl215KkhzcE.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Ares",
-    category: "Editorial",
-    label: "Yellow Motion",
-    image:
-      "https://framerusercontent.com/images/VvbYONaVgtzV4IalhGgqLaGbyUo.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Rash",
-    category: "Identity",
-    label: "Flora Merge",
-    image:
-      "https://framerusercontent.com/images/wXISuvkWM8B2xddhLBxu4YPsY.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Ember",
-    category: "Photography",
-    label: "Night Play",
-    image:
-      "https://framerusercontent.com/images/eEBaI9GkxMBontSOuMW3pcUFR0.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Sudmark",
-    category: "Personal",
-    label: "Analogue",
-    image:
-      "https://framerusercontent.com/images/xPsUtZ2EfRL1Rm4G3GtBG7RUEhk.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Kunsthaus",
-    category: "Catalogue",
-    label: "Daily Icons",
-    image:
-      "https://framerusercontent.com/images/GbB5jONUALUSFmLtDkIxF1WqA.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Kraften",
-    category: "Art Direction",
-    label: "Sonic Line",
-    image:
-      "https://framerusercontent.com/images/x2nMEwnC4v4jQ98cnN5QABTCA.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Socrates",
-    category: "Design",
-    label: "Close Faces",
-    image:
-      "https://framerusercontent.com/images/rjSQCkTlqM9ZEuyYpHitRVCcd1s.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Kindred",
-    category: "Editorial",
-    label: "Close Sculptures",
-    image:
-      "https://framerusercontent.com/images/dz2ae6M7aWYIkFsy5X7tLaPE.jpg?width=1856&height=2464",
-  },
-  {
-    title: "047x",
-    category: "Advertising",
-    label: "Green Future",
-    image:
-      "https://framerusercontent.com/images/ASMcmKizCnmGYvDbhCzIztqmXY.jpg?width=1856&height=2464",
-  },
-  {
-    title: "Somira",
-    category: "Film Direction",
-    label: "Dream Sand",
-    image:
-      "https://framerusercontent.com/images/jEqGcuXtCNWLOtUwFEQfXgjHs.jpg?width=1856&height=2464",
-  },
-];
+// Menu do celular
+const burger = document.querySelector(".burger");
+const menu = document.querySelector("#menu");
 
-const projects = Array.from({ length: 30 }, (_, index) => {
-  const number = String(index + 1).padStart(2, "0");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", String(open));
+}
 
-  return {
-    title: `Foto ${number}`,
-    category: "Portfolio",
-    label: `Imagem ${number}`,
-    image: `imgs-site/foto-${number}.jpg`,
-  };
+burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenu(false);
 });
 
-const list = document.querySelector("#projectList");
-const grid = document.querySelector("#projectGrid");
-const motionGallery = document.querySelector("#motionGallery");
-const previewImage = document.querySelector("#previewImage");
-let scrollFrame = null;
+// Galeria de fotografia: transição "Cinema". As fotos vêm da lista no HTML.
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const strip = document.querySelector(".strip");
+const slides = [...strip.children].map((item) => [...item.querySelectorAll("img")].map((img) => [img.getAttribute("src"), img.alt]));
+const cinema = document.createElement("div");
+const play = document.querySelector(".play");
+let columns = 0;
+let first = 0;
+let auto = !calm;
+let visible = false;
+let timer;
+let turn = 0;
 
-function projectUrl(project) {
-  return `#${project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-}
+cinema.className = "cinema";
+strip.replaceWith(cinema);
 
-function setPreview(project) {
-  previewImage.style.opacity = "0";
-  window.setTimeout(() => {
-    previewImage.src = project.image;
-    previewImage.alt = `${project.title} ${project.label}`;
-    previewImage.style.opacity = "1";
-  }, 90);
-}
+const wrap = (index) => (index + slides.length) % slides.length;
 
-function createListItem(project) {
-  const item = document.createElement("a");
-  item.className = "project-link";
-  item.href = projectUrl(project);
-  item.innerHTML = `<span class="project-title">${project.title}</span><span class="project-category">${project.category}</span>`;
-  item.addEventListener("mouseenter", () => setPreview(project));
-  item.addEventListener("focus", () => setPreview(project));
-  return item;
-}
-
-function createGridItem(project) {
-  const card = document.createElement("a");
-  card.className = "grid-card";
-  card.href = projectUrl(project);
-  card.innerHTML = `
-    <img src="${project.image}" alt="${project.title} ${project.label}" loading="lazy">
-    <div class="grid-meta">
-      <span>${project.title}</span>
-      <span>${project.label}</span>
-    </div>
-  `;
-  card.addEventListener("mouseenter", () => setPreview(project));
-  card.addEventListener("focus", () => setPreview(project));
-  return card;
-}
-
-function createMotionColumn(columnProjects, columnIndex) {
-  const column = document.createElement("div");
-  column.className = "motion-column";
-  column.dataset.direction = columnIndex % 2 === 0 ? "up" : "down";
-  column.dataset.speed = String(0.28 + columnIndex * 0.04);
-  [...columnProjects, ...columnProjects].forEach((project) => {
-    const card = document.createElement("div");
-    card.className = "motion-card";
-    card.innerHTML = `<img src="${project.image}" alt="" loading="eager" decoding="async">`;
-    column.appendChild(card);
+function createSlide(index, column) {
+  const slide = document.createElement("div");
+  slide.className = slides[index].length > 1 ? "slide two" : "slide";
+  slide.style.setProperty("--k", column);
+  slides[index].forEach(([src, alt]) => {
+    const img = new Image();
+    img.src = src;
+    img.alt = alt;
+    img.draggable = false;
+    slide.append(img);
   });
-  return column;
+  return slide;
 }
 
-function renderMotionGallery() {
-  const columnCount = window.matchMedia("(max-width: 680px)").matches
-    ? 3
-    : window.matchMedia("(max-width: 980px)").matches
-      ? 4
-      : 5;
+const createSlides = () => Array.from({ length: columns }, (_, column) => createSlide(wrap(first + column), column));
 
-  motionGallery.innerHTML = "";
-
-  for (let columnIndex = 0; columnIndex < columnCount; columnIndex += 1) {
-    const columnProjects = projects.filter((_, index) => index % columnCount === columnIndex);
-    motionGallery.appendChild(createMotionColumn(columnProjects, columnIndex));
-  }
-
-  updateMotionByScroll();
+function schedule() {
+  clearTimeout(timer);
+  if (auto && visible) timer = setTimeout(() => showNext(1), 4800);
 }
 
-function updateMotionByScroll() {
-  const hero = document.querySelector(".hero");
-  const maxScroll = Math.max(1, hero.offsetHeight - window.innerHeight);
-  const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-  const title = document.querySelector(".hero-title");
-  const columns = motionGallery.querySelectorAll(".motion-column");
-  const reveal = Math.min(1, Math.max(0, (progress - 0.11) / 0.18));
-  const titleFade = Math.min(1, Math.max(0, progress / 0.18));
+function buildCinema() {
+  const count = innerWidth > 1000 ? 3 : innerWidth > 640 ? 2 : 1;
+  if (count === columns) return;
+  columns = count;
+  turn += 1;
+  cinema.style.setProperty("--n", columns);
+  cinema.replaceChildren(
+    ...createSlides().map((slide) => {
+      const column = document.createElement("div");
+      column.append(slide);
+      return column;
+    }),
+  );
+  schedule();
+}
 
-  motionGallery.style.opacity = String(reveal);
-  title.style.opacity = String(1 - titleFade);
-  title.style.transform = `translate3d(0, ${progress * -90}px, 0)`;
-
-  columns.forEach((column) => {
-    const loopHeight = column.scrollHeight / 2;
-    const speed = Number(column.dataset.speed);
-    const scroll = Math.max(0, window.scrollY - window.innerHeight * 0.65);
-    const shift = (scroll * speed) % loopHeight;
-    const y = column.dataset.direction === "up" ? -shift : -loopHeight + shift;
-    column.style.transform = `translate3d(0, ${y}px, 0)`;
+async function showNext(direction) {
+  clearTimeout(timer);
+  turn += 1;
+  const current = turn;
+  first = wrap(first + direction * columns);
+  const next = createSlides();
+  await Promise.all(next.flatMap((slide) => [...slide.children].map((img) => img.decode().catch(() => {}))));
+  if (current !== turn) return;
+  next.forEach((slide, index) => {
+    const column = cinema.children[index];
+    slide.classList.add("in");
+    column.append(slide);
+    while (column.children.length > 3) column.firstChild.remove();
+    setTimeout(() => {
+      while (slide.previousSibling) slide.previousSibling.remove();
+    }, calm ? 0 : 2100);
   });
+  schedule();
 }
 
-function requestScrollUpdate() {
-  if (scrollFrame) {
-    return;
-  }
+function updatePlay() {
+  play.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${auto ? "M9 6v12M15 6v12" : "m8 5 11 7-11 7z"}" /></svg>`;
+  play.setAttribute("aria-label", auto ? "Pausar" : "Continuar");
+}
 
-  scrollFrame = window.requestAnimationFrame(() => {
-    scrollFrame = null;
-    updateMotionByScroll();
+play.addEventListener("click", () => {
+  auto = !auto;
+  updatePlay();
+  schedule();
+});
+document.querySelectorAll(".arrows [data-dir]").forEach((button) => {
+  button.addEventListener("click", () => showNext(Number(button.dataset.dir)));
+});
+
+let startX = null;
+cinema.addEventListener("pointerdown", (event) => {
+  startX = event.clientX;
+});
+addEventListener("pointerup", (event) => {
+  if (startX !== null && Math.abs(event.clientX - startX) > 40) showNext(event.clientX < startX ? 1 : -1);
+  startX = null;
+});
+addEventListener("pointercancel", () => {
+  startX = null;
+});
+
+new IntersectionObserver(
+  ([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  },
+  { threshold: 0.35 },
+).observe(cinema);
+addEventListener("resize", buildCinema);
+updatePlay();
+buildCinema();
+
+// Ampliar as artes dos procedimentos
+const zoom = document.querySelector(".zoom");
+const zoomImage = zoom.querySelector("img");
+document.querySelectorAll(".poster").forEach((poster) => {
+  poster.addEventListener("click", () => {
+    zoomImage.src = poster.dataset.full;
+    zoomImage.alt = poster.querySelector("img").alt;
+    zoom.showModal();
   });
-}
-
-const heroGlitchTexts = Array.from(document.querySelectorAll(".hero-glitch-text"));
-let activeHeroGlitchIndex = 0;
-let isHeroGlitchRotating = false;
-
-function createHeroParticles() {
-  const particlesContainer = document.getElementById("heroParticles");
-
-  if (!particlesContainer || particlesContainer.children.length > 0) {
-    return;
-  }
-
-  for (let i = 0; i < 34; i += 1) {
-    const particle = document.createElement("span");
-    const color = Math.random() > 0.5 ? "#00b2ff" : "#ff5e00";
-
-    particle.className = "electric-particle";
-    particle.style.left = `${Math.random() * 100}%`;
-    particle.style.setProperty("--particle-color", color);
-    particle.style.setProperty("--delay", `${Math.random() * 15}s`);
-    particle.style.setProperty("--duration", `${Math.random() * 10 + 15}s`);
-
-    particlesContainer.appendChild(particle);
-  }
-}
-
-function prepareHeroGlitchText() {
-  heroGlitchTexts.forEach((glitchText) => {
-    const text = glitchText.textContent.trim();
-    glitchText.dataset.text = text;
-    glitchText.innerHTML = text
-      .split("")
-      .map((char, index) => {
-        const value = char === " " ? "&nbsp;" : char;
-        return `<span class="hero-glitch-char" style="animation-delay: ${index * 0.045}s">${value}</span>`;
-      })
-      .join("");
-  });
-}
-
-function rotateHeroGlitchText() {
-  if (isHeroGlitchRotating || heroGlitchTexts.length < 2) {
-    return;
-  }
-
-  isHeroGlitchRotating = true;
-
-  const currentText = heroGlitchTexts[activeHeroGlitchIndex];
-  const currentChars = currentText.querySelectorAll(".hero-glitch-char");
-  const nextTextIndex = (activeHeroGlitchIndex + 1) % heroGlitchTexts.length;
-  const nextText = heroGlitchTexts[nextTextIndex];
-
-  currentChars.forEach((char, index) => {
-    char.style.animationDelay = `${index * 0.02}s`;
-    char.classList.add("out");
-  });
-
-  window.setTimeout(() => {
-    currentText.classList.remove("active");
-    nextText.classList.add("active");
-
-    nextText.querySelectorAll(".hero-glitch-char").forEach((char, index) => {
-      char.classList.remove("out");
-      char.style.animation = "none";
-      char.style.animationDelay = `${index * 0.045}s`;
-      window.requestAnimationFrame(() => {
-        char.style.animation = "";
-      });
-    });
-
-    activeHeroGlitchIndex = nextTextIndex;
-    isHeroGlitchRotating = false;
-  }, 520);
-}
-
-function renderProjects() {
-  renderMotionGallery();
-  projects.forEach((project) => grid.appendChild(createGridItem(project)));
-  setPreview(projects[0]);
-}
-
-createHeroParticles();
-prepareHeroGlitchText();
-window.setInterval(rotateHeroGlitchText, 4200);
-renderProjects();
-window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-window.addEventListener("resize", renderMotionGallery);
+});
+zoom.addEventListener("click", () => zoom.close());
