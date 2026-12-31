@@ -17,11 +17,13 @@
 :root {
   --ink: #05070b;
   --wine: #4a0819;
+  --deep: #24040d;
   --rose: #ffb3c0;
-  --paper: #f4f2f3;
   --white: #fff;
   --soft: #cfd3da;
   --gap: max(20px, 5vw);
+  --silver: linear-gradient(90deg, transparent, #868d99 18%, #fff 50%, #868d99 82%, transparent);
+  --metal: linear-gradient(135deg, #fff, #7f8692 30%, #f4f6f9 50%, #7f8692 72%, #fff);
   --serif: "Belgiano", Georgia, serif;
   --script: "Sparkling", cursive;
 }
@@ -98,6 +100,11 @@ ul {
 h2 {
   font: 400 clamp(34px, 4.6vw, 64px)/1.08 var(--serif);
   text-wrap: balance;
+  padding-bottom: 0.14em;
+  background: linear-gradient(#fff 45%, #c3c8d2 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .script {
@@ -112,13 +119,13 @@ h2 {
   min-height: 56px;
   padding: 0 30px;
   border-radius: 4px;
-  background: var(--white);
+  background: linear-gradient(105deg, #fff, #d5d9e0 16%, #fff 30%, #c3c8d1 50%, #fff 68%, #ccd1d9 84%, #fff) 100% 0 / 220% 100%;
   color: var(--wine);
   white-space: nowrap;
-  transition: background 0.2s;
+  transition: background-position 0.7s ease;
 }
 .btn:hover {
-  background: var(--rose);
+  background-position: 0 0;
 }
 .btn.small {
   min-height: 44px;
@@ -136,7 +143,7 @@ h2 {
   gap: 12px;
   height: 64px;
   padding: 0 var(--gap);
-  background: var(--ink);
+  background: linear-gradient(90deg, #868d99, #fff 50%, #868d99) bottom / 100% 1px no-repeat var(--ink);
 }
 .brand {
   margin-right: auto;
@@ -173,7 +180,7 @@ h2 {
 }
 .portrait {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   top: 64px;
   right: 0;
   width: 56%;
@@ -188,7 +195,7 @@ h2 {
   position: absolute;
   z-index: -1;
   inset: 45% 0 0;
-  background: linear-gradient(transparent, var(--ink) 92%);
+  background: linear-gradient(transparent, var(--deep));
 }
 .hero-copy {
   width: 100%;
@@ -220,7 +227,7 @@ h2 {
   }
 }
 .hero .script {
-  margin: 14px 0 36px;
+  margin: 14px 0 24px;
   font-size: clamp(30px, 4vw, 60px);
   color: var(--white);
 }
@@ -229,6 +236,8 @@ h2 {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  padding-top: 24px;
+  background: linear-gradient(90deg, #fff, #868d99 45%, transparent) top / 100% 1px no-repeat;
 }
 h1 {
   font: 400 clamp(26px, 2.4vw, 36px)/1.2 var(--serif);
@@ -240,12 +249,41 @@ h1 span {
   color: var(--soft);
 }
 
+/* Fio de prata com losango, como nas artes, entre as partes */
+main > section + section {
+  position: relative;
+}
+main > section + section::before,
+main > section + section::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+}
+main > section + section::before {
+  width: min(1240px, 90%);
+  height: 1px;
+  background: var(--silver);
+  transform: translateX(-50%);
+}
+main > section + section::after {
+  width: 11px;
+  height: 11px;
+  background: var(--metal);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+main > section + .welcome::after {
+  display: none;
+}
+
 /* Boas-vindas */
 .welcome {
   display: grid;
   grid-template-columns: 5fr 7fr;
   align-items: center;
-  background: var(--wine);
+  background: linear-gradient(160deg, #861a3a, var(--wine) 45%, var(--deep));
 }
 .welcome > img {
   width: 100%;
@@ -253,6 +291,8 @@ h1 span {
   max-height: 860px;
   object-fit: cover;
   object-position: 50% 20%;
+  -webkit-mask: linear-gradient(90deg, #000 62%, transparent);
+  mask: linear-gradient(90deg, #000 62%, transparent);
 }
 .welcome > div {
   max-width: 760px;
@@ -272,7 +312,7 @@ h1 span {
 /* Fotografia */
 .photos {
   padding: clamp(72px, 9vw, 128px) 0;
-  background: #000;
+  background: linear-gradient(var(--deep), #000 60%);
 }
 .head {
   display: flex;
@@ -291,12 +331,13 @@ h1 span {
   width: 52px;
   height: 52px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 2px solid transparent;
   border-radius: 50%;
+  background: linear-gradient(#1a0509, #1a0509) padding-box, var(--metal) border-box;
 }
 @media (hover: hover) {
   .play:hover {
-    background: var(--white);
+    background: var(--metal) border-box;
     color: #000;
   }
 }
@@ -314,7 +355,7 @@ h1 span {
   display: flex;
   gap: 10px;
   width: max-content;
-  height: clamp(200px, 24vw, 360px);
+  height: clamp(300px, 32vw, 520px);
 }
 .row img {
   flex: none;
@@ -327,11 +368,11 @@ h1 span {
 /* Procedimentos */
 .work {
   padding: clamp(72px, 9vw, 128px) var(--gap);
-  background: var(--paper);
-  color: #1d0a10;
+  background: linear-gradient(#000, #5d1029 50%, #000);
 }
 .work .head p {
   max-width: 25em;
+  color: var(--soft);
 }
 .posters {
   display: grid;
@@ -351,16 +392,19 @@ h1 span {
 .poster img {
   width: 100%;
   border-radius: 4px;
+  border: 2px solid transparent;
+  background: var(--metal) border-box;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  transition: transform 0.4s ease;
 }
 .poster span {
   display: block;
   margin-top: 10px;
 }
-.poster:hover span {
-  color: #8f1433;
-}
-.work :focus-visible {
-  outline-color: #8f1433;
+@media (hover: hover) {
+  .poster:hover img {
+    transform: translateY(-6px);
+  }
 }
 .zoom {
   width: 100vw;
@@ -397,7 +441,7 @@ h1 span {
   display: grid;
   grid-template-columns: 7fr 5fr;
   align-items: center;
-  background: #000;
+  background: linear-gradient(#000 45%, var(--deep));
 }
 .about > img {
   grid-column: 2;
@@ -406,6 +450,8 @@ h1 span {
   height: 100%;
   object-fit: cover;
   object-position: 50% 0;
+  -webkit-mask: linear-gradient(#000 60%, transparent);
+  mask: linear-gradient(#000 60%, transparent);
 }
 .about > div {
   max-width: 820px;
@@ -416,6 +462,11 @@ h1 span {
   margin-top: 18px;
   color: var(--soft);
 }
+.about .lead {
+  max-width: 24em;
+  font: 400 clamp(22px, 1.9vw, 28px)/1.38 var(--serif);
+  color: var(--white);
+}
 .areas {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -424,13 +475,13 @@ h1 span {
 }
 .areas li {
   padding: 14px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(90deg, #fff, #868d99 60%, transparent) top / 100% 1px no-repeat;
 }
 
 /* Contato */
 .contact {
   padding: clamp(72px, 9vw, 128px) var(--gap) 56px;
-  background: var(--wine);
+  background: linear-gradient(var(--deep), #74142f 55%, var(--wine));
 }
 .call {
   display: grid;
@@ -443,9 +494,10 @@ h1 span {
   margin: 28px 0 32px;
   font: 400 clamp(40px, 10.6vw, 150px)/1 var(--serif);
   white-space: nowrap;
-}
-.phone:hover {
-  color: var(--rose);
+  background: linear-gradient(#fff 35%, #aab0bc 62%, #fff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 dl {
   display: grid;
@@ -455,7 +507,7 @@ dl {
 }
 dl div {
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(90deg, #fff, #868d99 60%, transparent) top / 100% 1px no-repeat;
 }
 dt {
   font-size: 15px;
@@ -465,12 +517,53 @@ dd {
   font-size: 19px;
 }
 footer {
+  background: linear-gradient(var(--wine), var(--ink));
   display: grid;
   place-items: center;
   padding: 56px var(--gap);
 }
 footer img {
   width: 200px;
+}
+
+/* Entradas suaves */
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy > * {
+    animation: rise 1s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-copy > .script {
+    animation-delay: 0.45s;
+  }
+  .hero-copy > .hero-foot {
+    animation-delay: 0.65s;
+  }
+  @supports (animation-timeline: view()) {
+    .welcome > div > *,
+    .head,
+    .about > div > *,
+    .call > *,
+    dl > div,
+    footer img {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
 }
 
 @media (max-width: 900px) {
@@ -524,14 +617,14 @@ footer img {
   }
   .hero::before {
     inset: 40% 0 0;
-    background: linear-gradient(transparent, rgba(5, 7, 11, 0.93) 58%, var(--ink));
+    background: linear-gradient(transparent, rgba(16, 5, 10, 0.55) 40%, rgba(24, 5, 12, 0.94) 66%, var(--deep));
   }
   .smile {
     width: 100%;
     margin: 0;
   }
   .hero .script {
-    margin: 10px 0 24px;
+    margin: 10px 0 18px;
     font-size: clamp(26px, 8.4vw, 44px);
   }
   .hero-foot {
@@ -548,9 +641,11 @@ footer img {
   }
   .welcome > img {
     aspect-ratio: 1;
+    -webkit-mask: linear-gradient(#000 80%, transparent);
+    mask: linear-gradient(#000 80%, transparent);
   }
   .welcome > div {
-    padding: 48px var(--gap) 64px;
+    padding: 20px var(--gap) 64px;
   }
   .work .head {
     display: grid;
@@ -565,6 +660,9 @@ footer img {
   }
   .about > div {
     padding: 40px var(--gap) 72px;
+  }
+  .row {
+    height: 80vw;
   }
   .areas,
   dl {
