@@ -284,71 +284,44 @@ h1 span {
 .photos .head {
   padding: 0 var(--gap);
 }
-.arrows {
-  display: flex;
-  gap: 10px;
-}
-.arrows button {
+.play {
   display: grid;
+  flex: none;
   place-items: center;
   width: 52px;
   height: 52px;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 50%;
 }
-.arrows button:hover {
-  background: var(--white);
-  color: #000;
+@media (hover: hover) {
+  .play:hover {
+    background: var(--white);
+    color: #000;
+  }
 }
-.cinema {
-  --n: 1;
+.belt {
   display: grid;
-  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-  gap: 12px;
-  width: min(100% - 40px, var(--n) * 460px);
-  margin: 0 auto;
+  gap: 10px;
+  overflow: hidden;
   touch-action: pan-y;
+  cursor: grab;
 }
-.cinema > div {
-  position: relative;
-  aspect-ratio: 0.7;
-  overflow: hidden;
+.belt:active {
+  cursor: grabbing;
 }
-.slide {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  gap: 8px;
-  overflow: hidden;
+.row {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  height: clamp(200px, 24vw, 360px);
 }
-.slide.two {
-  grid-template-rows: 1fr 1fr;
-}
-.slide img {
-  width: 100%;
+.row img {
+  flex: none;
+  width: auto;
+  max-width: none;
   height: 100%;
-  min-height: 0;
-  object-fit: cover;
   user-select: none;
-}
-.slide:not(.two) img {
-  object-position: 50% 15%;
-}
-.slide.in {
-  animation: fade 1.5s calc(var(--k) * 0.22s) ease both;
-}
-.slide.in img {
-  animation: drift 8s calc(var(--k) * 0.22s) cubic-bezier(0.16, 0.6, 0.3, 1) both;
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes drift {
-  from {
-    transform: scale(1.22);
-  }
 }
 
 /* Procedimentos */
@@ -579,9 +552,6 @@ footer img {
   .welcome > div {
     padding: 48px var(--gap) 64px;
   }
-  .photos .head {
-    display: grid;
-  }
   .work .head {
     display: grid;
     gap: 14px;
@@ -611,9 +581,5 @@ footer img {
   }
   .smile::after {
     display: none;
-  }
-  .slide.in,
-  .slide.in img {
-    animation: none;
   }
 }
