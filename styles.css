@@ -202,7 +202,7 @@ h2 {
 }
 .smile {
   position: relative;
-  width: min(64vw, 1100px);
+  width: min(54vw, 1100px);
   margin-left: -0.4vw;
 }
 .smile img {
@@ -489,6 +489,11 @@ main > section + .welcome::after {
 }
 .call h2 {
   margin-top: 10px;
+}
+.hours {
+  max-width: 38em;
+  margin-top: 12px;
+  font-size: 19px;
 }
 .phone {
   margin: 28px 0 32px;
